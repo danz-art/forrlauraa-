@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>💌 Surat Cinta untuk Laura 🤍</title>
+  <meta name="theme-color" content="#0a0304" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    /* ===== RESET & GLOBAL ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #0a0304;
+      /* Modern Deep Mesh Gradient Background */
+      background-image: 
+        radial-gradient(at 15% 15%, rgba(120, 20, 35, 0.45) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(70, 10, 20, 0.6) 0px, transparent 50%),
+        radial-gradient(at 50% 80%, rgba(160, 35, 50, 0.25) 0px, transparent 60%),
+        radial-gradient(at 80% 85%, rgba(45, 10, 15, 0.8) 0px, transparent 50%);
+      background-attachment: fixed;
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+      padding: 16px;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Animated Glow Bulbs */
+    .bg-glow-1, .bg-glow-2 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+
+    .bg-glow-1 {
+      width: 320px;
+      height: 320px;
+      background: rgba(180, 40, 60, 0.25);
+      top: 10%;
+      left: 10%;
+    }
+
+    .bg-glow-2 {
+      width: 380px;
+      height: 380px;
+      background: rgba(100, 15, 25, 0.35);
+      bottom: 10%;
+      right: 10%;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -40px) scale(1.1); }
+      100% { transform: translate(-20px, 30px) scale(0.95); }
+    }
+
+    /* ===== KARTU UTAMA — Modern Glassmorphic Dark Card ===== */
+    .card {
+      max-width: 500px;
+      width: 100%;
+      background: rgba(35, 12, 14, 0.75);
+      background: linear-gradient(160deg, rgba(50, 16, 18, 0.85) 0%, rgba(18, 5, 7, 0.9) 100%);
+      border-radius: 48px;
+      padding: 28px 22px 32px;
+      box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.8),
+        0 0 40px rgba(160, 35, 50, 0.15),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(120, 40, 50, 0.4);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Garis dekoratif atas yang disesuaikan */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 28px;
+      right: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(220, 100, 115, 0.4), transparent);
+      border-radius: 10px;
+    }
+
+    /* ===== AMPLOP (area klik) ===== */
+    .envelope-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0 14px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope-area:active {
+      transform: scale(0.96);
+    }
+
+    .envelope {
+      background: #1a0707;
+      background: radial-gradient(circle at 25% 30%, #2f1212, #0a0303);
+      width: 210px;
+      height: 148px;
+      border-radius: 20px 20px 10px 10px;
+      position: relative;
+      box-shadow: 
+        0 18px 0 #0a0303,
+        0 24px 36px rgba(0, 0, 0, 0.8);
+      border: 2px solid #4d1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+      margin-bottom: 12px;
+    }
+
+    /* segitiga penutup amplop */
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 105px solid transparent;
+      border-right: 105px solid transparent;
+      border-top: 74px solid #2d1212;
+      filter: drop-shadow(0 -6px 6px rgba(0, 0, 0, 0.7));
+      z-index: 2;
+    }
+
+    /* garis silang ornamen */
+    .envelope::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: repeating-linear-gradient(45deg,
+          transparent,
+          transparent 10px,
+          rgba(90, 25, 25, 0.15) 10px,
+          rgba(90, 25, 25, 0.15) 12px);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* stempel hati di amplop */
+    .stamp {
+      position: relative;
+      z-index: 5;
+      color: #f7e5d4;
+      font-size: 34px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 
+        0 0 0 5px #1f0a0a,
+        0 10px 0 #0a0303,
+        0 0 20px rgba(199, 79, 79, 0.4);
+      transform: rotate(-6deg);
+      background: radial-gradient(circle at 30% 30%, #c74f4f, #7a1e1e);
+      transition: 0.2s;
+      font-family: 'Segoe UI', sans-serif;
+      user-select: none;
+    }
+
+    .stamp span {
+      transform: rotate(4deg);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      letter-spacing: 2px;
+    }
+
+    /* label BUKA AMPLOP */
+    .envelope-label {
+      background: #1f0c0c;
+      color: #e6c8b0;
+      padding: 10px 34px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      border: 1px solid rgba(180, 70, 70, 0.5);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+      margin-top: 6px;
+      transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope-label:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ===== ISI SURAT ===== */
+    .letter-content {
+      background: #fcf3e6;
+      background: linear-gradient(145deg, #fcf3e6, #f5e4d0);
+      padding: 34px 24px 30px;
+      border-radius: 36px;
+      margin-top: 20px;
+      box-shadow: 
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      border: 1px solid #b5714b;
+      border-top: 4px solid #a5532a;
+      position: relative;
+      display: none;
+      animation: fadeSlide 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .letter-content.show {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-content::before {
+      content: '🤍';
+      position: absolute;
+      top: -18px;
+      right: 28px;
+      font-size: 36px;
+      filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.2));
+      transform: rotate(12deg);
+    }
+
+    .letter-content h2 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #2a0b0b;
+      text-align: center;
+      margin-bottom: 14px;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      letter-spacing: 2px;
+      word-break: break-word;
+      line-height: 1.3;
+    }
+
+    .letter-content h2 span {
+      display: inline-block;
+      background: #b33b3b;
+      color: #fcf3e6;
+      padding: 2px 18px 4px;
+      border-radius: 60px;
+      font-size: 2rem;
+      box-shadow: inset 0 -4px 0 #4f1a1a;
+    }
+
+    .letter-content .message {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #1a0808;
+      text-align: center;
+      line-height: 1.7;
+      padding: 16px 12px;
+      background: #fffaf0;
+      border-radius: 30px;
+      box-shadow: inset 0 0 0 2px #d6b094;
+      margin: 12px 0 8px;
+      word-break: break-word;
+      font-family: 'Georgia', 'Times New Roman', cursive;
+    }
+
+    .letter-content .message i {
+      font-style: italic;
+      color: #a13b3b;
+      font-weight: 700;
+    }
+
+    .letter-content .signature {
+      text-align: right;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1f0a0a;
+      margin-top: 16px;
+      padding-right: 10px;
+      border-top: 2px dashed #b5714b;
+      padding-top: 16px;
+      font-family: 'Georgia', serif;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .letter-content .signature span {
+      background: #1f0a0a;
+      color: #f7e5d4;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-size: 1.3rem;
+      box-shadow: inset 0 -3px 0 #4f1a1a;
+    }
+
+    .letter-content .signature span:last-child {
+      background: #b33b3b;
+      color: #fcf3e6;
+    }
+
+    .letter-content .love-icon {
+      text-align: center;
+      font-size: 3.2rem;
+      margin: 8px 0 2px;
+      filter: drop-shadow(0 6px 8px rgba(150, 40, 40, 0.3));
+      letter-spacing: 8px;
+    }
+
+    /* ===== TOMBOL BUKA/TUTUP ===== */
+    .toggle-btn {
+      border: 1px solid rgba(180, 70, 70, 0.4);
+      color: #edd7c0;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+      width: fit-content;
+      margin: 16px auto 0;
+      background: linear-gradient(135deg, #2d1212, #1a0808);
+      display: block;
+      -webkit-tap-highlight-color: transparent;
+      font-family: inherit;
+    }
+
+    .toggle-btn:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-note {
+      color: #b5806c;
+      text-align: center;
+      font-size: 0.75rem;
+      margin-top: 22px;
+      letter-spacing: 2px;
+      opacity: 0.8;
+      border-top: 1px solid rgba(100, 35, 40, 0.4);
+      padding-top: 16px;
+      font-weight: 300;
+      word-spacing: 2px;
+    }
+
+    .footer-note span {
+      display: inline-block;
+      background: rgba(20, 6, 8, 0.6);
+      padding: 2px 14px;
+      border-radius: 30px;
+      color: #d18b6a;
+      border: 1px solid rgba(100, 35, 40, 0.3);
+    }
+
+    /* ===== RESPONSIF ===== */
+    @media (max-width: 480px) {
+      .card { padding: 20px 14px 24px; border-radius: 36px; }
+      .envelope { width: 170px; height: 120px; }
+      .envelope::before { border-left-width: 85px; border-right-width: 85px; border-top-width: 60px; }
+      .stamp { width: 54px; height: 54px; font-size: 26px; }
+      .envelope-label { font-size: 0.95rem; padding: 8px 22px; letter-spacing: 3px; }
+      .letter-content { padding: 24px 16px 22px; border-radius: 28px; }
+      .letter-content h2 { font-size: 1.8rem; }
+      .letter-content h2 span { font-size: 1.6rem; }
+      .letter-content .message { font-size: 1.3rem; padding: 14px 10px; }
+      .letter-content .signature { font-size: 1.4rem; }
+      .letter-content .signature span { font-size: 1rem; padding: 4px 14px; }
+      .toggle-btn { font-size: 0.9rem; padding: 12px 20px; }
+    }
+
+    @media (max-width: 380px) {
+      .envelope { width: 140px; height: 100px; }
+      .envelope::before { border-left-width: 70px; border-right-width: 70px; border-top-width: 50px; }
+      .stamp { width: 44px; height: 44px; font-size: 22px; }
+      .letter-content h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient background glow elements -->
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <div class="card" role="main" aria-label="Kartu ucapan amplop">
+
+    <!-- ===== AMPLOP (area klik) ===== -->
+    <div class="envelope-area" id="envelopeArea" role="button" tabindex="0" aria-label="Buka atau tutup amplop">
+      <div class="envelope">
+        <div class="stamp" aria-hidden="true">
+          <span>💘</span>
+        </div>
+      </div>
+      <div class="envelope-label" id="envelopeLabel">💌 BUKA AMPLOP</div>
+    </div>
+
+    <!-- ===== SURAT (isi) ===== -->
+    <div class="letter-content" id="letterContent" role="article" aria-label="Isi surat cinta">
+      <h2>
+        <span>HAII SAYANGG</span>
+      </h2>
+      <div class="love-icon" aria-hidden="true">🤍✨</div>
+      <div class="message">
+        “ AKU DHANI <br />
+        <i>ILOVEE YOUU</i> <br />
+        LAURAAA 🤍 ”
+      </div>
+      <div class="signature">
+        <span>💋 Dhani</span>
+        <span>&nbsp;Laura&nbsp;</span>
+      </div>
+      <div style="text-align: center; margin-top: 14px; font-size: 2rem; letter-spacing: 8px;" aria-hidden="true">
+        💗💗💗
+      </div>
+    </div>
+
+    <!-- ===== TOMBOL BUKA/TUTUP (alternatif) ===== -->
+    <button class="toggle-btn" id="toggleBtn" aria-label="Buka atau tutup surat">✨ BUKA / TUTUP</button>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer-note">
+      <span>💌 maroon &amp; black</span> &nbsp;•&nbsp; untuk Laura dari Dhani
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      const letter = document.getElementById('letterContent');
+      const envelopeArea = document.getElementById('envelopeArea');
+      const toggleBtn = document.getElementById('toggleBtn');
+      const label = document.getElementById('envelopeLabel');
+
+      // Fungsi toggle surat
+      function toggleLetter() {
+        if (letter.classList.contains('show')) {
+          letter.classList.remove('show');
+          label.textContent = '💌 BUKA AMPLOP';
+          envelopeArea.setAttribute('aria-label', 'Buka amplop');
+        } else {
+          letter.classList.add('show');
+          label.textContent = '📩 SURAT TERBUKA';
+          envelopeArea.setAttribute('aria-label', 'Tutup amplop');
+        }
+      }
+
+      // --- Event klik ---
+      envelopeArea.addEventListener('click', function(e) {
+        if (e.target.closest('.envelope-label')) return;
+        toggleLetter();
+      });
+
+      label.addEventListener('click', function(e) {
+        e.stopPropagation();
+        toggleLetter();
+      });
+
+      toggleBtn.addEventListener('click', function() {
+        toggleLetter();
+      });
+
+      envelopeArea.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleLetter();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
